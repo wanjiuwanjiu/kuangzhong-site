@@ -4,15 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="qJk3XPC2BJLDPFzlpBAJ4k">
 <title>新密市矿区中学 · 自强不息 崇德爱国</title>
 <script>
-  /* 揭幕动画只在首次进入本站时播放一次；之后刷新、切后台、返回、点击都不再出现。
-     如需临时重看动画，在网址后加 ?intro=1 即可 */
-  (function(){
-    try{
-      var force=/(?:^|[?&])intro=1(?:&|$)/.test(location.search);
-      if(!force && localStorage.getItem("kqzx_intro_seen")==="1")
-        document.documentElement.classList.add("intro-done");
-    }catch(e){}
-  })();
+  /* 揭幕动画与横屏提示：每次加载（刷新 / 重新打开）都完整播放一次。
+     ?intro=1 仅作历史链接兼容，不再影响播放逻辑 */
 </script>
 <style>
   :root{
@@ -77,7 +70,7 @@
   @keyframes rise{to{opacity:1;transform:none;}}
   .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}.d4{animation-delay:.5s}
 
-  /* ---------- Intro veil (first visit only) ---------- */
+  /* ---------- Intro veil (plays on every load) ---------- */
   .intro{
     position:fixed;inset:0;z-index:9999;background:#fbfbfd;pointer-events:none;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -85,8 +78,6 @@
     animation:introFallback .01s linear 2.6s forwards;
   }
   .intro.hide{opacity:0;}
-  .intro-done .intro{display:none!important;animation:none!important;}
-  .intro-done .fi{opacity:1!important;transform:none!important;animation:none!important;}
   .intro img{width:66px;height:66px;border-radius:50%;object-fit:cover;
     opacity:0;transform:scale(.9);animation:introPop .5s var(--ease) forwards;}
   .intro .intro-name{font-size:16px;font-weight:600;letter-spacing:.28em;color:#1d1d1f;
@@ -99,9 +90,13 @@
   @keyframes introPop{to{opacity:1;transform:scale(1);}}
   @keyframes introFill{to{transform:translateX(0);}}
   @keyframes introFallback{to{opacity:0;visibility:hidden;}}
-  @media(prefers-reduced-motion:reduce){.intro{display:none;}}
+  @media(prefers-reduced-motion:reduce){
+    .intro{animation:none;}
+    .intro img,.intro .intro-name,.intro .intro-est{animation:none;opacity:1;transform:none;}
+    .intro .intro-bar i{animation:none;transform:none;}
+  }
 
-  /* ---------- 竖屏横屏建议：与揭幕层同屏出现，仅首次访问 ---------- */
+  /* ---------- 竖屏横屏建议：与揭幕层同屏出现，每次加载都显示 ---------- */
   .land-hint{
     position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:10000;
     display:flex;align-items:center;gap:9px;
@@ -115,8 +110,8 @@
   .land-hint.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
   .land-hint svg{flex:none;animation:landRotate 2.6s var(--ease) 2;}
   @keyframes landRotate{0%,20%{transform:rotate(0)}45%,70%{transform:rotate(90deg)}100%{transform:rotate(0)}}
-  .intro-done .land-hint{display:none!important;}
-  @media(min-width:901px),(orientation:landscape){.land-hint{display:none!important;}}
+  /* 手机已经横屏时无需提示；其余视口每次加载都会显示 */
+  @media(max-width:900px) and (orientation:landscape){.land-hint{display:none!important;}}
   @media(prefers-reduced-motion:reduce){
     .land-hint{transition:none;}
     .land-hint svg{animation:none;transform:rotate(90deg);}
@@ -896,17 +891,14 @@
     }
   }
 
-  /* ===== Loading animation — first visit only, never replay ===== */
+  /* ===== Loading animation — plays once on every page load ===== */
   var veil=document.getElementById("intro");
   var landHint=document.getElementById("landHint");
   var fiEls=[].slice.call(document.querySelectorAll(".fi"));
   var hmEl=document.getElementById("heroImg");
   var veilT1=null,veilT2=null,fiT=null,hintT1=null,hintT2=null;
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var introDone=document.documentElement.classList.contains("intro-done");
   if("scrollRestoration" in history)history.scrollRestoration="manual";
 
-  function markSeen(){try{localStorage.setItem("kqzx_intro_seen","1");}catch(e){}}
   function settle(){
     fiEls.forEach(function(el){el.classList.add("settled");});
     if(hmEl)hmEl.classList.add("on");
@@ -916,12 +908,6 @@
   if(landHint)landHint.addEventListener("click",hideHint);
   function playIntro(){
     if(!location.hash)window.scrollTo(0,0);
-    if(reduce){
-      if(veil){veil.style.display="none";veil.classList.add("hide");}
-      settle();showHint();
-      clearTimeout(hintT2);hintT2=setTimeout(hideHint,3600);
-      markSeen();return;
-    }
     fiEls.forEach(function(el){
       el.classList.remove("settled");
       el.style.animation="none";void el.offsetWidth;el.style.animation="";
@@ -940,16 +926,9 @@
       hmEl.classList.remove("on");void hmEl.offsetWidth;
       requestAnimationFrame(function(){setTimeout(function(){hmEl.classList.add("on");},260);});
     }
-    markSeen();
   }
 
-  if(introDone){
-    if(veil){veil.style.display="none";veil.classList.add("hide");}
-    hideHint();
-    settle();
-  }else{
-    playIntro();
-  }
+  playIntro();
 })();
 </script>
 
