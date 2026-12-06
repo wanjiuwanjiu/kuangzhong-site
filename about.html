@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于本站 · 隐私协议 / 作者 / 技术致谢</title>
+<meta name="description" content="本站的隐私协议、作者署名说明，以及技术债、开发语言、工具链与开源致谢清单。">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<link rel="canonical" href="https://kuangzhong.asia/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="新密市矿区中学">
+<meta property="og:title" content="关于本站 · 隐私协议 / 作者 / 技术致谢">
+<meta property="og:description" content="本站的隐私协议、作者署名说明，以及技术债、开发语言、工具链与开源致谢清单。">
+<meta property="og:url" content="https://kuangzhong.asia/about.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"关于本站","url":"https://kuangzhong.asia/about.html","description":"隐私协议、作者署名与技术债及开源致谢。","dateModified":"2026-12-06","author":{"@type":"Person","name":"匆"},"publisher":{"@type":"School","name":"新密市矿区中学","url":"https://kuangzhong.asia/"}}</script>
+<style>
+  :root{
+    --bg:#fbfbfd;--ink:#1d1d1f;--sub:#6e6e73;--accent:#0071e3;
+    --line:rgba(0,0,0,.08);--ease:cubic-bezier(.28,.11,.32,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);}
+  a{color:var(--accent);text-decoration:none;transition:opacity .25s;}
+  a:hover{opacity:.68;}
+  ::selection{background:rgba(0,113,227,.15);}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;background:rgba(251,251,253,.72);
+    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+  .nav-in{width:100%;max-width:1024px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.5px;}
+  .nav-brand img{width:24px;height:24px;border-radius:50%;object-fit:cover;}
+  .nav-back{font-size:12px;color:#424245;}
+
+  .page{max-width:820px;margin:0 auto;padding:132px 22px 0;}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--accent);margin-bottom:16px;}
+  h1{font-size:clamp(38px,6.4vw,64px);font-weight:700;letter-spacing:.01em;line-height:1.15;}
+  .lead{margin-top:20px;max-width:640px;font-size:clamp(16px,2.2vw,19px);line-height:1.8;color:var(--sub);}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;}
+  .toc a{font-size:13px;color:#424245;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:#fff;}
+  .toc a:hover{border-color:var(--accent);color:var(--accent);opacity:1;}
+
+  section.info{scroll-margin-top:78px;margin-top:66px;}
+  .sec-num{font-size:12px;letter-spacing:.24em;color:var(--accent);font-weight:600;}
+  h2{margin-top:10px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:.01em;line-height:1.3;}
+  .card{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 32px;box-shadow:0 12px 40px rgba(0,0,0,.03);}
+  .card + .card{margin-top:16px;}
+  h3{font-size:17px;font-weight:600;margin-bottom:10px;}
+  p,li{font-size:15px;line-height:1.95;color:#424245;}
+  p + p{margin-top:12px;}
+  ol,ul{padding-left:22px;}
+  li + li{margin-top:6px;}
+  .muted{color:var(--sub);font-size:13px;}
+  .author-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+  .author-mark{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:600;}
+  .author-body{flex:1 1 260px;}
+  .table-wrap{overflow-x:auto;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;}
+  th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;}
+  th{color:var(--ink);font-weight:600;white-space:nowrap;width:120px;}
+  td{color:#424245;}
+  tr:last-child th,tr:last-child td{border-bottom:0;}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:rgba(0,113,227,.08);border-radius:999px;padding:4px 11px;margin:0 6px 6px 0;}
+
+  footer{margin-top:88px;padding:44px 22px 56px;text-align:center;border-top:1px solid var(--line);}
+  footer p{font-size:12px;color:var(--sub);letter-spacing:.1em;line-height:2;}
+  footer .foot-links{margin-top:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;}
+  footer .foot-links a{font-size:12px;color:var(--sub);letter-spacing:.1em;}
+
+  @media(max-width:720px){
+    .nav-back{font-size:11px;}
+    .page{padding-top:110px;}
+    .card{padding:24px 20px;border-radius:20px;}
+    section.info{margin-top:52px;}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="nav-brand" href="/"><img src="assets/logo.jpg" alt="校徽">新密市矿区中学</a>
+    <a class="nav-back" href="/">返回首页 →</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="kicker">SITE INFORMATION</div>
+  <h1>关于本站</h1>
+  <p class="lead">本站的隐私约定、作者署名，以及实现过程中采用的技术、遗留问题与开源致谢。</p>
+  <div class="toc">
+    <a href="#privacy">隐私协议</a>
+    <a href="#author">关于作者</a>
+    <a href="#credits">技术债与开源致谢</a>
+  </div>
+
+  <section class="info" id="privacy">
+    <div class="sec-num">01 / PRIVACY</div>
+    <h2>隐私协议</h2>
+    <div class="card">
+      <h3>一、信息收集范围</h3>
+      <p>本站是静态展示网站，不设账号注册、登录、评论、在线表单或会员系统，不主动收集访问者的姓名、电话、邮箱等个人信息。页面公开的招生电话与地址仅用于联系学校。</p>
+    </div>
+    <div class="card">
+      <h3>二、自动产生的运行日志</h3>
+      <p>浏览器访问网页时，托管服务与网络链路可能自动记录 IP 地址、浏览器标识、访问时间、来源页面等技术日志，用于安全防护、故障排查与访问控制。此类记录由相应服务方按其隐私政策保存和处理，本站不读取、不导出、不用于用户画像。</p>
+    </div>
+    <div class="card">
+      <h3>三、Cookie 与统计</h3>
+      <p>本站未投放第三方广告，未嵌入第三方统计脚本，未设置跨站跟踪 Cookie。搜索引擎对公开页面的抓取与收录，以及向 Bing、IndexNow、Google 提交页面地址，仅涉及公开网址，不涉及访问者的个人信息。</p>
+    </div>
+    <div class="card">
+      <h3>四、第三方链接与素材</h3>
+      <p>点击页面中的电话、地图或外部链接后，将跳转至对方服务，相关数据处理适用对方政策。站内图片、视频、文字与校徽仅用于学校宣传展示，相关权利归权利人所有；未经许可不得转载或另作他用。</p>
+    </div>
+    <div class="card">
+      <h3>五、信息更正与协议更新</h3>
+      <p>如需更正本站公开的学校信息，请通过首页公布的招生咨询电话与学校联系。本协议随站点功能调整同步更新，最近更新日期：2026 年 12 月 6 日。</p>
+    </div>
+  </section>
+
+  <section class="info" id="author">
+    <div class="sec-num">02 / AUTHOR</div>
+    <h2>关于作者</h2>
+    <div class="card author-card">
+      <div class="author-mark" aria-hidden="true">匆</div>
+      <div class="author-body">
+        <h3>匆</h3>
+        <p>本站的策划、视觉设计、前端实现与上线维护由<strong>匆</strong>完成。页面整体采用极简浅色风格，内容结构、交互动效与移动端适配均在同一套设计语言下实现。</p>
+        <p class="muted">摄影、视频与学校基础资料由新密市矿区中学提供。未经许可，不得去除页面中的作者署名。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="credits">
+    <div class="sec-num">03 / CREDITS</div>
+    <h2>技术债与开源致谢</h2>
+    <div class="card">
+      <h3>核心开发与工具链清单</h3>
+      <div class="table-wrap">
+        <table>
+          <tr><th>页面结构</th><td>HTML5 语义化标签（header / nav / section / footer）、无障碍隐藏文本 sr-only、canonical、Open Graph、Twitter Card、schema.org JSON-LD（School / WebPage）</td></tr>
+          <tr><th>样式表现</th><td>CSS3 自定义属性、Flexbox、Grid、媒体查询、clamp() 流式字号、backdrop-filter 毛玻璃、CSS 动画与过渡、prefers-reduced-motion 适配</td></tr>
+          <tr><th>交互脚本</th><td>原生 JavaScript（ES5 兼容写法），DOM API、IntersectionObserver 滚动揭示、requestAnimationFrame 视差、事件委托、data-src 视频懒挂载、离屏暂停</td></tr>
+          <tr><th>图形与媒体</th><td>内联 SVG 图标与逐行遮罩动效、JPEG 图片、H.264 MP4 视频、object-fit 裁切、transform 缩放</td></tr>
+          <tr><th>检索与收录</th><td>sitemap.xml、sitemap.txt、robots.txt、Bing Webmaster Tools、IndexNow、Google Search Console</td></tr>
+          <tr><th>部署与域名</th><td>GitHub 仓库与 Contents API 提交、Vercel 静态托管与全球 CDN、DNSPod DNS 解析、HTTPS 证书</td></tr>
+          <tr><th>本地工具</th><td>Python 3 标准库（文件同步、字节校验、批量替换）、Git、Microsoft Edge headless（DOM 与计算样式验收）、Node.js 语法检查</td></tr>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px;">运行时依赖：无前端框架、无 npm 运行时依赖、无构建步骤、无后端服务与数据库。</p>
+    </div>
+    <div class="card">
+      <h3>已知技术债</h3>
+      <ol>
+        <li>首页为单文件内联 CSS 与 JavaScript，样式和脚本未拆分模块，复用与长期维护成本较高。</li>
+        <li>没有构建流程与自动化测试；每次改动需人工核对四份源、部署包与线上版本的一致性。</li>
+        <li>图片与视频以本地文件存放，尚未全面使用 WebP / AVIF 与响应式 srcset，移动端首屏体积偏大。</li>
+        <li>招生简章、荣誉与校园内容写死在页面中，没有内容管理系统，更新信息需要直接修改代码。</li>
+        <li>站内没有独立访问统计与表单后台；访问数据依赖搜索引擎站长平台提供的报表。</li>
+        <li>逐行遮罩、视差与揭幕动画在低端设备上存在性能压力，已提供减少动态效果偏好与降级回退路径。</li>
+        <li>仅提供简体中文单一语言版本，没有国际化方案。</li>
+        <li>站点信息独立成页后，首页与本页的公共样式需分别维护。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>开源致谢</h3>
+      <p><span class="tag">W3C HTML / CSS</span><span class="tag">WHATWG DOM</span><span class="tag">Chromium</span><span class="tag">Git</span><span class="tag">Python</span><span class="tag">GitHub</span><span class="tag">Vercel</span></p>
+      <ul>
+        <li>Web 开放标准：W3C 的 HTML / CSS 规范与 WHATWG 的 DOM 规范，使页面无需专有插件即可运行。</li>
+        <li>Chromium 开源浏览器内核：页面渲染与开发者工具验收基于 Chromium / Microsoft Edge。</li>
+        <li>Git：版本控制与代码托管工作流的基础工具。</li>
+        <li>Python 及其标准库：本地文件同步、字节校验与批量更新脚本的实现基础。</li>
+        <li>GitHub 与 Vercel：提供代码托管与静态站点分发平台，属于服务支持，不是前端运行时依赖。</li>
+        <li>字体使用系统字体栈（SF Pro / PingFang SC / Microsoft YaHei），未引入第三方字体文件。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>自强不息 · 崇德爱国<br>办人民满意的教育，创师生幸福的校园</p>
+  <div class="foot-links">
+    <a href="/">返回首页</a>
+    <a href="#privacy">隐私协议</a>
+    <a href="#author">关于作者</a>
+    <a href="#credits">技术债与开源致谢</a>
+  </div>
+</footer>
+</body>
+</html>
