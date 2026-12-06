@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>关于本站 · 隐私协议 / 作者 / 技术致谢</title>
-<meta name="description" content="本站的隐私协议、作者署名说明，以及技术债、开发语言、工具链与开源致谢清单。">
+<meta name="description" content="本站的隐私协议、作者署名说明，以及开发语言、工具链与开源致谢清单。">
 <meta name="robots" content="index,follow,max-snippet:-1">
 <link rel="canonical" href="https://kuangzhong.asia/about.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="新密市矿区中学">
 <meta property="og:title" content="关于本站 · 隐私协议 / 作者 / 技术致谢">
-<meta property="og:description" content="本站的隐私协议、作者署名说明，以及技术债、开发语言、工具链与开源致谢清单。">
+<meta property="og:description" content="本站的隐私协议、作者署名说明，以及开发语言、工具链与开源致谢清单。">
 <meta property="og:url" content="https://kuangzhong.asia/about.html">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"关于本站","url":"https://kuangzhong.asia/about.html","description":"隐私协议、作者署名与技术债及开源致谢。","dateModified":"2026-12-06","author":{"@type":"Person","name":"匆"},"publisher":{"@type":"School","name":"新密市矿区中学","url":"https://kuangzhong.asia/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"关于本站","url":"https://kuangzhong.asia/about.html","description":"隐私协议、作者署名、技术栈与开源致谢。","dateModified":"2026-12-06","author":{"@type":"Person","name":"匆"},"publisher":{"@type":"School","name":"新密市矿区中学","url":"https://kuangzhong.asia/"}}</script>
 <style>
   :root{
     --bg:#fbfbfd;--ink:#1d1d1f;--sub:#6e6e73;--accent:#0071e3;
@@ -38,31 +38,46 @@
   .kicker{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--accent);margin-bottom:16px;}
   h1{font-size:clamp(38px,6.4vw,64px);font-weight:700;letter-spacing:.01em;line-height:1.15;}
   .lead{margin-top:20px;max-width:640px;font-size:clamp(16px,2.2vw,19px);line-height:1.8;color:var(--sub);}
-  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;}
+  .hero-rule{width:56px;height:3px;border-radius:2px;background:var(--accent);margin-top:32px;}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
   .toc a{font-size:13px;color:#424245;border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:#fff;}
   .toc a:hover{border-color:var(--accent);color:var(--accent);opacity:1;}
 
-  section.info{scroll-margin-top:78px;margin-top:66px;}
+  section.info{scroll-margin-top:78px;margin-top:70px;}
+  .sec-head{position:relative;padding-bottom:18px;border-bottom:1px solid var(--line);}
   .sec-num{font-size:12px;letter-spacing:.24em;color:var(--accent);font-weight:600;}
   h2{margin-top:10px;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:.01em;line-height:1.3;}
-  .card{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 32px;box-shadow:0 12px 40px rgba(0,0,0,.03);}
-  .card + .card{margin-top:16px;}
+  .card{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px 32px;box-shadow:0 12px 40px rgba(0,0,0,.03);transition:box-shadow .3s var(--ease),transform .3s var(--ease);}
+  .card:hover{box-shadow:0 18px 50px rgba(0,0,0,.06);transform:translateY(-2px);}
   h3{font-size:17px;font-weight:600;margin-bottom:10px;}
   p,li{font-size:15px;line-height:1.95;color:#424245;}
   p + p{margin-top:12px;}
   ol,ul{padding-left:22px;}
   li + li{margin-top:6px;}
   .muted{color:var(--sub);font-size:13px;}
-  .author-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-  .author-mark{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:600;}
-  .author-body{flex:1 1 260px;}
-  .table-wrap{overflow-x:auto;margin-top:6px;}
+
+  .author-card{display:flex;align-items:flex-start;gap:26px;flex-wrap:wrap;}
+  .author-mark{flex:0 0 84px;width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.16);}
+  .author-body{flex:1 1 280px;}
+  .author-role{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin-bottom:6px;}
+  .author-body h3{font-size:24px;margin-bottom:8px;}
+  .source-note{margin-top:16px;padding:14px 18px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(0,113,227,.055);}
+  .source-note p{font-size:14px;color:#424245;}
+  .card-cap{font-size:11px;letter-spacing:.2em;color:var(--sub);font-weight:600;margin-bottom:16px;}
+
+  .table-wrap{overflow-x:auto;margin-top:4px;}
   table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px;}
-  th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;}
-  th{color:var(--ink);font-weight:600;white-space:nowrap;width:120px;}
+  th,td{text-align:left;padding:14px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75;}
+  th{color:var(--ink);font-weight:600;white-space:nowrap;width:124px;}
+  th::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle;}
   td{color:#424245;}
+  tbody tr:hover{background:rgba(0,113,227,.035);}
   tr:last-child th,tr:last-child td{border-bottom:0;}
-  .tag{display:inline-block;font-size:12px;color:var(--accent);background:rgba(0,113,227,.08);border-radius:999px;padding:4px 11px;margin:0 6px 6px 0;}
+  .run-note{margin-top:18px;display:inline-block;font-size:12px;color:var(--sub);background:rgba(0,0,0,.035);border-radius:999px;padding:7px 14px;}
+
+  .tag{display:inline-block;font-size:12px;color:var(--accent);background:rgba(0,113,227,.08);border-radius:999px;padding:5px 12px;margin:0 7px 8px 0;}
+  .ack-list{margin-top:14px;}
+  .ack-list li{padding-left:4px;}
 
   footer{margin-top:88px;padding:44px 22px 56px;text-align:center;border-top:1px solid var(--line);}
   footer p{font-size:12px;color:var(--sub);letter-spacing:.1em;line-height:2;}
@@ -73,6 +88,8 @@
     .nav-back{font-size:11px;}
     .page{padding-top:110px;}
     .card{padding:24px 20px;border-radius:20px;}
+    .card:hover{transform:none;}
+    .author-mark{flex-basis:66px;width:66px;height:66px;font-size:32px;}
     section.info{margin-top:52px;}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;animation:none!important;}}
@@ -89,7 +106,8 @@
 <main class="page">
   <div class="kicker">SITE INFORMATION</div>
   <h1>关于本站</h1>
-  <p class="lead">本站的隐私约定、作者署名，以及实现过程中采用的技术、遗留问题与开源致谢。</p>
+  <p class="lead">本站的隐私约定、作者署名，以及实现过程中采用的技术与开源致谢。</p>
+  <div class="hero-rule"></div>
   <div class="toc">
     <a href="#privacy">隐私协议</a>
     <a href="#project">关于项目</a>
@@ -97,8 +115,10 @@
   </div>
 
   <section class="info" id="privacy">
-    <div class="sec-num">01 / PRIVACY</div>
-    <h2>隐私协议</h2>
+    <div class="sec-head">
+      <div class="sec-num">01 / PRIVACY</div>
+      <h2>隐私协议</h2>
+    </div>
     <div class="card">
       <h3>一、信息收集范围</h3>
       <p>本站是静态展示网站，不设账号注册、登录、评论、在线表单或会员系统，不主动收集访问者的姓名、电话、邮箱等个人信息。页面公开的招生电话与地址仅用于联系学校。</p>
@@ -123,17 +143,23 @@
 
   <section class="info" id="project">
     <span id="author" aria-hidden="true"></span><span id="credits" aria-hidden="true"></span>
-    <div class="sec-num">02 / PROJECT</div>
-    <h2>关于项目</h2>
+    <div class="sec-head">
+      <div class="sec-num">02 / PROJECT</div>
+      <h2>关于项目</h2>
+    </div>
     <div class="card author-card">
       <div class="author-mark" aria-hidden="true">匆</div>
       <div class="author-body">
+        <span class="author-role">作者 · 设计与开发</span>
         <h3>匆</h3>
         <p>本站的策划、视觉设计、前端实现与上线维护由<strong>匆</strong>完成。页面整体采用极简浅色风格，内容结构、交互动效与移动端适配均在同一套设计语言下实现。</p>
-        <p class="muted">摄影、视频与学校基础资料由新密市矿区中学提供。未经许可，不得去除页面中的作者署名。</p>
+        <div class="source-note">
+          <p>摄影、视频与学校基础信息由作者通过网络公开渠道查询、核对并整理，仅用于本站展示；相关权利归原权利人所有。未经许可，不得去除页面中的作者署名。</p>
+        </div>
       </div>
     </div>
     <div class="card">
+      <div class="card-cap">TECH STACK / 开发技术与工具链</div>
       <h3>核心开发与工具链清单</h3>
       <div class="table-wrap">
         <table>
@@ -146,25 +172,13 @@
           <tr><th>本地工具</th><td>Python 3 标准库（文件同步、字节校验、批量替换）、Git、Microsoft Edge headless（DOM 与计算样式验收）、Node.js 语法检查</td></tr>
         </table>
       </div>
-      <p class="muted" style="margin-top:16px;">运行时依赖：无前端框架、无 npm 运行时依赖、无构建步骤、无后端服务与数据库。</p>
+      <span class="run-note">运行时依赖：无前端框架 / 无 npm 运行时依赖 / 无构建步骤 / 无后端与数据库</span>
     </div>
     <div class="card">
-      <h3>已知技术债</h3>
-      <ol>
-        <li>首页为单文件内联 CSS 与 JavaScript，样式和脚本未拆分模块，复用与长期维护成本较高。</li>
-        <li>没有构建流程与自动化测试；每次改动需人工核对四份源、部署包与线上版本的一致性。</li>
-        <li>图片与视频以本地文件存放，尚未全面使用 WebP / AVIF 与响应式 srcset，移动端首屏体积偏大。</li>
-        <li>招生简章、荣誉与校园内容写死在页面中，没有内容管理系统，更新信息需要直接修改代码。</li>
-        <li>站内没有独立访问统计与表单后台；访问数据依赖搜索引擎站长平台提供的报表。</li>
-        <li>逐行遮罩、视差与揭幕动画在低端设备上存在性能压力，已提供减少动态效果偏好与降级回退路径。</li>
-        <li>仅提供简体中文单一语言版本，没有国际化方案。</li>
-        <li>站点信息独立成页后，首页与本页的公共样式需分别维护。</li>
-      </ol>
-    </div>
-    <div class="card">
+      <div class="card-cap">OPEN SOURCE / 开源致谢</div>
       <h3>开源致谢</h3>
       <p><span class="tag">W3C HTML / CSS</span><span class="tag">WHATWG DOM</span><span class="tag">Chromium</span><span class="tag">Git</span><span class="tag">Python</span><span class="tag">GitHub</span><span class="tag">Vercel</span></p>
-      <ul>
+      <ul class="ack-list">
         <li>Web 开放标准：W3C 的 HTML / CSS 规范与 WHATWG 的 DOM 规范，使页面无需专有插件即可运行。</li>
         <li>Chromium 开源浏览器内核：页面渲染与开发者工具验收基于 Chromium / Microsoft Edge。</li>
         <li>Git：版本控制与代码托管工作流的基础工具。</li>
@@ -183,7 +197,7 @@
     <a href="#privacy">隐私协议</a>
     <a href="#project">关于项目</a>
     <a href="/#contact">联系我们</a>
-  </div>
+    </div>
 </footer>
 </body>
 </html>
